@@ -37,7 +37,7 @@ uv run python -m learn_grounding.run
 uv run python -m learn_grounding.score
 ```
 
-A full run costs about $2 in OpenAI usage. The Learn MCP Server is free and needs no sign-in.
+The published run used about 344,000 input and 7,000 output tokens to answer (most of it fetched Learn pages in the grounded setup) and 28,000 input and 3,500 output tokens to judge. The Learn MCP Server is free and needs no sign-in.
 
 ## Limitations
 
