@@ -1,0 +1,13 @@
+# Settings for the memory-versus-grounded comparison.
+answer_model: gpt-5.4-mini
+judge_model: gpt-5.4-mini
+temperature: 0
+# Date given to both setups, so neither is penalised for not knowing "now".
+today: "2026-12-26"
+mcp_url: https://learn.microsoft.com/api/mcp
+# Upper bound on tool calls per question in the grounded setup.
+max_tool_calls: 6
+# Fetched pages are cut to this many characters before going to the model.
+fetch_max_chars: 15000
+questions: data/questions.jsonl
+results_dir: results

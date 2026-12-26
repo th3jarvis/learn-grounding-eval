@@ -1,0 +1,59 @@
+# learn-grounding-eval
+
+Does grounding an LLM in the [Microsoft Learn MCP Server](https://learn.microsoft.com/training/support/mcp) fix its answers about Azure? A measured comparison on 50 factual questions about Microsoft Foundry, Azure AI Search, Azure OpenAI and the Azure Developer CLI, each with ground truth quoted from the current Microsoft Learn page.
+
+## Headline
+
+The same model (`gpt-5.4-mini`, temperature 0, same system prompt, told today's date) answered every question twice: once from memory, once with the Learn MCP Server's search and fetch tools.
+
+| Setup | Correct | Wrong | Abstained | Median latency | Tool calls per question |
+| --- | --- | --- | --- | --- | --- |
+| Memory | 15/50 (30%) | 34/50 (68%) | 1/50 | 0.9 s | 0 |
+| Grounded in Microsoft Learn | 49/50 (98%) | 1/50 (2%) | 0/50 | 2.4 s | 1.2 |
+
+Split by the kind of fact:
+
+| Facts | Memory | Grounded |
+| --- | --- | --- |
+| Recent (renames, new limits, new commands, 2025-2026) | 5/30 (17%) | 30/30 (100%) |
+| Stable (long-standing behaviour) | 10/20 (50%) | 19/20 (95%) |
+
+The most useful finding is not that memory is out of date; that is expected. It is that memory was confidently wrong. The system prompt explicitly allowed "I am not sure", yet the model abstained once in 50 questions and gave a specific, wrong answer 34 times: a 1 GB limit that is 3 GB, three supported data zones where there is one, a billing model described backwards.
+
+Grounding cost about 1.5 seconds and 1.2 tool calls per question.
+
+## How it works
+
+- `data/questions.jsonl`: 50 questions. Each has the ground-truth answer, the Learn URL, a verbatim supporting quote, an area, and a `kind` of `recent` or `stable`.
+- `src/learn_grounding/run.py`: answers each question from memory and grounded. The grounded setup exposes `microsoft_docs_search` and `microsoft_docs_fetch` as function tools and forwards the calls to `https://learn.microsoft.com/api/mcp` over streamable HTTP. Fetched pages are cut to 15,000 characters. At most six tool calls per question.
+- `src/learn_grounding/score.py`: an LLM judge labels each answer `correct`, `outdated`, `wrong` or `abstained` against the ground truth and quote, and writes `results/report.md`.
+- `config/eval.yaml`: models, date, limits and paths.
+- `results/`: raw answers with tool calls (`runs.jsonl`), judged answers (`runs_scored.jsonl`) and the report.
+
+```bash
+uv sync
+export OPENAI_API_KEY=...   # or inject it with your secrets manager
+uv run python -m learn_grounding.run
+uv run python -m learn_grounding.score
+```
+
+A full run costs about $2 in OpenAI usage. The Learn MCP Server is free and needs no sign-in.
+
+## Limitations
+
+Read these before quoting the numbers.
+
+1. **Question selection favours retrieval.** The questions were drafted by reading Learn pages found through the same search the grounded setup uses, so every answer is known to be findable. On questions whose answers are buried, spread across pages or absent from Learn, grounding will do worse than 98%.
+2. **Recent facts are over-represented.** 30 of 50 questions are about things that changed in 2025-2026, which is where memory is weakest. The stable-fact split (50% against 95%) is the fairer comparison of everyday use.
+3. **One model, one run, one judge.** Results are for `gpt-5.4-mini` at temperature 0, judged by the same model. A larger model will know more from memory. I spot-checked the judge's labels by hand and found them fair, but an LLM judge is still an approximation.
+4. **One ground truth is debatable.** O16 asks which infrastructure-as-code languages `azd` uses. The grounded answer also named Pulumi and ARM, citing a Learn page on layered provisioning; the judge marked it wrong against the quoted page. Whether those count is arguable, and counting it correct would give 50/50.
+5. **The judge never used "outdated".** Out-of-date answers were all labelled "wrong", so the report cannot separate stale facts from invented ones.
+6. **Docs change.** The ground truth reflects Microsoft Learn on 26 December 2026. Some answers will drift; the quotes and URLs make that checkable.
+
+## How the questions were checked
+
+Each question was written from a fully fetched Learn page, with the supporting sentence copied verbatim. Where two Learn pages disagreed, the fact was dropped. A random sample of 12 quotes was then checked word for word against the live pages, and all 12 matched.
+
+## Licence
+
+Code: [MIT](LICENSE). The quotes in `data/questions.jsonl` are short excerpts from Microsoft Learn documentation, used with attribution; each row links to its source page.
