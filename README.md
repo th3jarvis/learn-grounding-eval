@@ -1,4 +1,14 @@
-# learn-grounding-eval
+<h1 align="center">Grounding an LLM in Microsoft Learn</h1>
+
+<p align="center">50 Azure questions answered from memory and again with the Microsoft Learn MCP Server: 30% correct against 98%.</p>
+
+<p align="center">
+  <a href="#headline">Headline</a> &nbsp;|&nbsp;
+  <a href="results/report.md">Report</a> &nbsp;|&nbsp;
+  <a href="https://learn.microsoft.com/training/support/mcp">Microsoft Learn MCP Server</a>
+</p>
+
+<p align="center"><img src="assets/banner.png" width="100%" alt="learn-grounding-eval banner"></p>
 
 Does grounding an LLM in the [Microsoft Learn MCP Server](https://learn.microsoft.com/training/support/mcp) fix its answers about Azure? A measured comparison on 50 factual questions about Microsoft Foundry, Azure AI Search, Azure OpenAI and the Azure Developer CLI, each with ground truth quoted from the current Microsoft Learn page.
 
