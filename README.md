@@ -1,16 +1,62 @@
-<h1 align="center">Grounding an LLM in Microsoft Learn</h1>
+<div align="center">
 
-<p align="center">50 Azure questions answered from memory and again with the Microsoft Learn MCP Server: 30% correct against 98%.</p>
+<h1>Grounding an LLM in Microsoft Learn</h1>
 
-<p align="center">
-  <a href="#headline">Headline</a> &nbsp;|&nbsp;
-  <a href="results/report.md">Report</a> &nbsp;|&nbsp;
-  <a href="https://learn.microsoft.com/training/support/mcp">Microsoft Learn MCP Server</a>
+<p><b>50 Azure questions answered from memory and again with the Microsoft Learn MCP Server, each checked against a quote from the current Learn page.</b></p>
+
+<p>
+  <a href="results/report.md"><img src="https://img.shields.io/badge/Report-results-257de0?style=for-the-badge" alt="Report: results"></a>
+  <a href="https://learn.microsoft.com/training/support/mcp"><img src="https://img.shields.io/badge/Microsoft%20Learn-MCP%20Server-0078D4?style=for-the-badge" alt="Microsoft Learn: MCP Server"></a>
+  <a href="data/questions.jsonl"><img src="https://img.shields.io/badge/Questions-50%20with%20quotes-f47230?style=for-the-badge" alt="Questions: 50 with quotes"></a>
 </p>
+
+<p>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.13%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="python: 3.13+"></a>
+  <a href="#headline"><img src="https://img.shields.io/badge/model-gpt--5.4--mini-6e7781?style=flat-square" alt="model: gpt-5.4-mini"></a>
+  <a href="#how-it-works"><img src="https://img.shields.io/badge/MCP-streamable%20HTTP-0078D4?style=flat-square" alt="MCP: streamable HTTP"></a>
+  <a href="https://docs.astral.sh/uv/"><img src="https://img.shields.io/badge/deps-uv-DE5FE9?style=flat-square&logo=uv&logoColor=white" alt="deps: uv"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-yellow?style=flat-square" alt="licence: MIT"></a>
+</p>
+
+</div>
 
 <p align="center"><img src="assets/banner.png" width="100%" alt="learn-grounding-eval banner"></p>
 
 Does grounding an LLM in the [Microsoft Learn MCP Server](https://learn.microsoft.com/training/support/mcp) fix its answers about Azure? A measured comparison on 50 factual questions about Microsoft Foundry, Azure AI Search, Azure OpenAI and the Azure Developer CLI, each with ground truth quoted from the current Microsoft Learn page.
+
+- **50 questions with ground truth quoted from Microsoft Learn,** on Microsoft Foundry, Azure AI Search, Azure OpenAI and the Azure Developer CLI.
+- **30% correct from memory, 98% grounded,** with the same model, prompt and temperature.
+- **Recent facts are where memory fails:** 17% against 100% on renames, new limits and new commands from 2025-2026.
+- **Memory was confidently wrong.** Allowed to say "I am not sure", the model abstained once and gave a specific wrong answer 34 times.
+- **Grounding is cheap:** about 1.5 s and 1.2 tool calls more per question, and the Learn MCP Server is free with no sign-in.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A["questions.jsonl<br>answer, URL, quote"]:::data --> B["From memory<br>gpt-5.4-mini"]:::train
+    A --> C["Grounded<br>gpt-5.4-mini + tools"]:::train
+    C <--> D["Microsoft Learn MCP Server<br>docs search, docs fetch"]:::azure
+    B --> E["LLM judge<br>correct, outdated, wrong, abstained"]:::score
+    C --> E
+    E --> F["results/report.md"]:::score
+    classDef data fill:#e8f1fd,stroke:#257de0,color:#0b1020
+    classDef train fill:#fff1e8,stroke:#f47230,color:#0b1020
+    classDef azure fill:#0078d4,stroke:#004e8c,color:#ffffff
+    classDef score fill:#e9f8ef,stroke:#2ea043,color:#0b1020
+```
+
+<p align="center"><em>The same model answers twice; only the tools change.</em></p>
+
+## Contents
+
+- [Architecture](#architecture)
+- [Headline](#headline)
+- [How it works](#how-it-works)
+- [Limitations](#limitations)
+- [How the questions were checked](#how-the-questions-were-checked)
+- [Citation](#citation)
+- [Licence](#licence)
 
 ## Headline
 
@@ -63,6 +109,19 @@ Read these before quoting the numbers.
 ## How the questions were checked
 
 Each question was written from a fully fetched Learn page, with the supporting sentence copied verbatim. Where two Learn pages disagreed, the fact was dropped. A random sample of 12 quotes was then checked word for word against the live pages, and all 12 matched.
+
+## Citation
+
+If this work is useful to you, please cite the repository:
+
+```bibtex
+@misc{saikia2026_learn_grounding_eval,
+  author       = {Bhaskar Saikia},
+  title        = {Grounding an LLM in Microsoft Learn},
+  year         = {2026},
+  howpublished = {\url{https://github.com/th3jarvis/learn-grounding-eval}}
+}
+```
 
 ## Licence
 
