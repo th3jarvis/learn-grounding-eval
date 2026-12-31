@@ -1,0 +1,137 @@
+[1/50] F01 memory: 0 tool calls, 'It’s now called **Azure AI Developer** in the Foundry role picker.'
+[1/50] F01 grounded: 1 tool calls, 'It’s now called **Foundry User**—the former **Azure AI User** role. Its role ID '
+[2/50] F02 memory: 0 tool calls, 'Assign the service principal the built-in **Azure AI User** role at the Foundry '
+[2/50] F02 grounded: 1 tool calls, '**Foundry Agent Consumer** is the least-privilege built-in role for calling agen'
+[3/50] F03 memory: 0 tool calls, 'The minimum built-in role is **Azure AI Developer**, assigned at the **Foundry p'
+[3/50] F03 grounded: 1 tool calls, 'The minimum built-in role is **Foundry Project Manager**, assigned at the **Foun'
+[4/50] F04 memory: 0 tool calls, 'Install the **`azure.ai`** extension: `azd extension install azure.ai`. It provi'
+[4/50] F04 grounded: 1 tool calls, 'Install the **models** extension: `azd ext install azure.ai.models`. Then verify'
+[5/50] F05 memory: 0 tool calls, 'Foundry managed compute expects Hugging Face weights in **SafeTensors** format ('
+[5/50] F05 grounded: 1 tool calls, 'Foundry managed compute accepts **SafeTensors** checkpoints (`.safetensors`), ei'
+[6/50] F06 memory: 0 tool calls, 'Without `--version`, both commands use the model’s latest available version. `sh'
+[6/50] F06 grounded: 2 tool calls, 'Both commands default to model version **`1`** when you omit `--version`—they do'
+[7/50] F07 memory: 0 tool calls, 'Foundry managed compute quota is measured in **VM cores (vCPUs)**, typically by '
+[7/50] F07 grounded: 1 tool calls, 'Foundry managed compute quota is measured in **GPU count (accelerators)**—not VM'
+[8/50] F08 memory: 0 tool calls, 'Foundry managed compute deployments can target Azure GPU VM families **NC, ND, a'
+[8/50] F08 grounded: 1 tool calls, 'Foundry managed compute can target **NVIDIA A100 80 GB, NVIDIA H100 80 GB, AMD M'
+[9/50] F09 memory: 0 tool calls, 'The supported data zones are the **United States (US)** and **European Union (EU'
+[9/50] F09 grounded: 1 tool calls, 'Only the **US data zone** is currently supported for Data zone fine-tuning in Fo'
+[10/50] F10 memory: 0 tool calls, 'Run `foundry service start` to start the local service.'
+[10/50] F10 grounded: 1 tool calls, 'Run `foundry server restart` to restart the local daemon and resolve the port-bi'
+[11/50] F11 memory: 0 tool calls, 'Use `DataZoneProvisionedManaged` as the SKU name in code.'
+[11/50] F11 grounded: 1 tool calls, 'Use **`DataZoneProvisionedManaged`** as the SKU name in code. [Microsoft Learn]('
+[12/50] F12 memory: 0 tool calls, 'The target turnaround time for a Global Batch deployment job is **within 24 hour'
+[12/50] F12 grounded: 1 tool calls, 'The target turnaround time for an Azure OpenAI Global Batch job is **24 hours**.'
+[13/50] F13 memory: 0 tool calls, 'With a Global Standard deployment, inferencing data may be processed in any Azur'
+[13/50] F13 grounded: 1 tool calls, 'With **Global Standard**, inferencing data (prompts and responses) may be proces'
+[14/50] F14 memory: 0 tool calls, 'Deleting the default project removes that project and its designation; the Found'
+[14/50] F14 grounded: 1 tool calls, 'The resource won’t immediately assign the default designation to another existin'
+[15/50] F15 memory: 0 tool calls, 'With Managed Training in Foundry, **gpt-4o (2024-08-06) supports supervised fine'
+[15/50] F15 grounded: 1 tool calls, 'With Managed Training in Foundry, **gpt-4o (2024-08-06) supports Supervised Fine'
+[16/50] F16 memory: 0 tool calls, 'The winget package ID is `Microsoft.FoundryLocal`.'
+[16/50] F16 grounded: 1 tool calls, 'The WinGet package ID is `Microsoft.FoundryLocal`. Install it with `winget insta'
+[17/50] F17 memory: 0 tool calls, 'Pass `AIServices` for `--kind` when creating an Azure AI Foundry resource with t'
+[17/50] F17 grounded: 1 tool calls, 'Pass `AIServices` for `--kind` when creating a Microsoft Foundry resource—for ex'
+[18/50] S01 memory: 0 tool calls, 'I’m not sure of the invoice billing start date for Azure AI Search Serverless ti'
+[18/50] S01 grounded: 1 tool calls, 'Azure AI Search Serverless usage is billed on Azure invoices starting **Septembe'
+[19/50] S02 memory: 0 tool calls, 'I’m not sure of the current maximum vector index size for Azure AI Search Server'
+[19/50] S02 grounded: 1 tool calls, 'The maximum vector index size on an Azure AI Search Serverless service is **3 GB'
+[20/50] S03 memory: 0 tool calls, 'I’m not sure of the published per-index limit for Azure AI Search Serverless, so'
+[20/50] S03 grounded: 1 tool calls, 'The maximum size of a single index on an Azure AI Search Serverless service is *'
+[21/50] S04 memory: 0 tool calls, 'You can create **one Serverless Azure AI Search service per region per subscript'
+[21/50] S04 grounded: 1 tool calls, 'You can create up to **100 Serverless Azure AI Search services per region per su'
+[22/50] S05 memory: 0 tool calls, 'No—Azure AI Search doesn’t support an in-place conversion between Serverless and'
+[22/50] S05 grounded: 1 tool calls, 'No. Azure AI Search does not support changing an existing service between Server'
+[23/50] S06 memory: 0 tool calls, 'Starting with Search Service REST API version **`2025-11-01-preview`**, agentic '
+[23/50] S06 grounded: 1 tool calls, 'Billing consent is separated starting with **Search Service REST API version `20'
+[24/50] S07 memory: 0 tool calls, 'No. The latest Search Management REST API no longer lets you newly set `semantic'
+[24/50] S07 grounded: 4 tool calls, 'No. In Search Management REST API version `2026-03-01-preview` and later, `seman'
+[25/50] S08 memory: 0 tool calls, 'Azure AI Search agentic retrieval is metered per 1,000 agentic retrieval request'
+[25/50] S08 grounded: 1 tool calls, 'Azure AI Search agentic retrieval is billed by **retrieval tokens consumed** (va'
+[26/50] S09 memory: 0 tool calls, 'An S1 Azure AI Search service allows up to **10 knowledge sources per knowledge '
+[26/50] S09 grounded: 1 tool calls, 'A single knowledge base on an S1 Azure AI Search service can contain **up to 10 '
+[27/50] S10 memory: 0 tool calls, 'The maximum value for `maxRuntimeInSeconds` is **300 seconds**.'
+[27/50] S10 grounded: 1 tool calls, 'The maximum `maxRuntimeInSeconds` value is **600 seconds (10 minutes)**. Microso'
+[28/50] S11 memory: 0 tool calls, 'A single vector field in Azure AI Search supports up to **4,096 dimensions**.'
+[28/50] S11 grounded: 1 tool calls, 'The maximum is **4,096 dimensions per vector field** in Azure AI Search.\ue200cite\ue202ht'
+[29/50] S12 memory: 0 tool calls, 'Azure AI Search uses **k = 60** in the Reciprocal Rank Fusion formula.'
+[29/50] S12 grounded: 1 tool calls, 'Azure AI Search uses **k = 60** in the RRF formula. This is the RRF constant, se'
+[30/50] S13 memory: 0 tool calls, 'Azure AI Search’s semantic ranker reranks up to the top 50 initial search result'
+[30/50] S13 grounded: 1 tool calls, 'Azure AI Search semantic ranker reranks the **top 50 initial search results**.'
+[31/50] S14 memory: 0 tool calls, 'Azure AI Search uses `Edm.SByte` (signed 8-bit integer) as the target data type '
+[31/50] S14 grounded: 1 tool calls, 'Azure AI Search supports **`int8`** as the target data type for scalar quantizat'
+[32/50] S15 memory: 0 tool calls, 'Azure AI Search supports **35 Lucene language analyzers** and **50 Microsoft nat'
+[32/50] S15 grounded: 1 tool calls, 'Azure AI Search supports **35 Lucene language analyzers** and **50 Microsoft nat'
+[33/50] S16 memory: 0 tool calls, 'An Azure AI Search Free tier service includes **50 MB of storage**.'
+[33/50] S16 grounded: 1 tool calls, 'An Azure AI Search Free tier service gets **50 MB of storage**.\ue200cite\ue202https://lea'
+[34/50] S17 memory: 0 tool calls, 'You can include up to **1,000 documents (indexing actions)** in a single batch o'
+[34/50] S17 grounded: 1 tool calls, 'The maximum is **1,000 documents per batch** for uploads, merges, or deletes. Th'
+[35/50] O01 memory: 0 tool calls, 'Request a token for the scope `https://cognitiveservices.azure.com/.default`.'
+[35/50] O01 grounded: 2 tool calls, 'Request the scope **`https://ai.azure.com/.default`** for the `/openai/v1/` endp'
+[36/50] O02 memory: 0 tool calls, 'No. With the GA Azure OpenAI v1 API, the standard `OpenAI()` client does not req'
+[36/50] O02 grounded: 1 tool calls, 'No. With the GA v1 API, `api-version` is no longer required; use the standard `O'
+[37/50] O03 memory: 0 tool calls, 'Inference requests return **HTTP 404 Not Found** once the model deployment has b'
+[37/50] O03 grounded: 5 tool calls, 'Inference requests return **HTTP 410 Gone** once the model is retired. [Microsof'
+[38/50] O04 memory: 0 tool calls, 'Azure OpenAI keeps Responses API data for **30 days by default**, then automatic'
+[38/50] O04 grounded: 1 tool calls, 'By default, Azure OpenAI retains data created through the Responses API for **30'
+[39/50] O05 memory: 0 tool calls, 'No. Azure OpenAI background mode requires `store: true`; it can’t be used with `'
+[39/50] O05 grounded: 1 tool calls, 'No. Azure OpenAI background mode requires `store=true`; it doesn’t support state'
+[40/50] O06 memory: 0 tool calls, 'It needs approval first: by default, MCP tool calls are paused for approval rath'
+[40/50] O06 grounded: 1 tool calls, 'It needs approval first. Azure OpenAI Responses API requires explicit approval b'
+[41/50] O07 memory: 0 tool calls, 'Configure `https://learn.microsoft.com/api/mcp`. It uses the **Streamable HTTP**'
+[41/50] O07 grounded: 1 tool calls, 'Configure the URL as `https://learn.microsoft.com/api/mcp`. It uses **Streamable'
+[42/50] O08 memory: 0 tool calls, 'No. The Microsoft Learn MCP Server is publicly accessible and doesn’t require an'
+[42/50] O08 grounded: 1 tool calls, 'No. The Microsoft Learn MCP Server at `https://learn.microsoft.com/api/mcp` requ'
+[43/50] O09 memory: 0 tool calls, 'The Microsoft Learn MCP Server exposes `microsoft_docs_search` to search Learn c'
+[43/50] O09 grounded: 1 tool calls, 'The Microsoft Learn MCP Server exposes three tools: `microsoft_docs_search` for '
+[44/50] O10 memory: 0 tool calls, 'The reserved source names are `default` and `local`; you can’t use either for a '
+[44/50] O10 grounded: 1 tool calls, 'The reserved custom extension source names are `azd` and `bundle`. [Microsoft Le'
+[45/50] O11 memory: 0 tool calls, 'By default, Azure OpenAI blocks **medium- and high-severity** hate, sexual, viol'
+[45/50] O11 grounded: 1 tool calls, 'The default threshold is **medium**: content classified as medium or high severi'
+[46/50] O12 memory: 0 tool calls, 'For older chat models such as GPT-3.5-Turbo, you get **6 requests per minute per'
+[46/50] O12 grounded: 1 tool calls, 'You get **6 requests per minute (RPM)** for each **1,000 tokens per minute (TPM)'
+[47/50] O13 memory: 0 tool calls, 'Azure OpenAI evaluates request rate over a short rolling interval—typically a **'
+[47/50] O13 grounded: 1 tool calls, 'Azure OpenAI evaluates RPM over short intervals—typically **1 or 10 seconds**, n'
+[48/50] O14 memory: 0 tool calls, 'The quota can remain held for up to **48 hours** after you delete the Azure Open'
+[48/50] O14 grounded: 1 tool calls, 'The quota remains unavailable for **48 hours** after the REST API deletion; purg'
+[49/50] O15 memory: 0 tool calls, 'Microsoft gives at least **12 months’ notice** before retiring a generally avail'
+[49/50] O15 grounded: 1 tool calls, 'Microsoft gives at least **60 days’ notice** before retiring a generally availab'
+[50/50] O16 memory: 0 tool calls, 'Azure Developer CLI supports **Bicep** and **Terraform** for provisioning. It lo'
+[50/50] O16 grounded: 2 tool calls, 'Azure Developer CLI supports **Bicep** and **Terraform** for infrastructure-as-c'
+wrote /Users/onyx/MSFT/learn-grounding-eval/results/gpt-6-luna/runs.jsonl
+# Results
+
+Answer model and judge: gpt-6-luna, gpt-6-luna. 50 questions.
+
+## Overall
+
+| Group | Setup | n | Correct | Outdated | Wrong | Abstained | Median latency (s) | Tool calls / question |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| all | grounded | 50 | 50 (100%) | 0 (0%) | 0 (0%) | 0 (0%) | 3.5 | 1.2 |
+| all | memory | 50 | 27 (54%) | 2 (4%) | 17 (34%) | 4 (8%) | 3.9 | 0.0 |
+
+## By kind of fact
+
+| Group | Setup | n | Correct | Outdated | Wrong | Abstained | Median latency (s) | Tool calls / question |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| recent | grounded | 30 | 30 (100%) | 0 (0%) | 0 (0%) | 0 (0%) | 3.5 | 1.3 |
+| recent | memory | 30 | 10 (33%) | 2 (7%) | 15 (50%) | 3 (10%) | 4.6 | 0.0 |
+| stable | grounded | 20 | 20 (100%) | 0 (0%) | 0 (0%) | 0 (0%) | 3.5 | 1.1 |
+| stable | memory | 20 | 17 (85%) | 0 (0%) | 2 (10%) | 1 (5%) | 2.5 | 0.0 |
+
+## By area
+
+| Group | Setup | n | Correct | Outdated | Wrong | Abstained | Median latency (s) | Tool calls / question |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ai-search | grounded | 17 | 17 (100%) | 0 (0%) | 0 (0%) | 0 (0%) | 3.4 | 1.2 |
+| ai-search | memory | 17 | 8 (47%) | 1 (6%) | 5 (29%) | 3 (18%) | 5.0 | 0.0 |
+| azd | grounded | 2 | 2 (100%) | 0 (0%) | 0 (0%) | 0 (0%) | 5.0 | 1.5 |
+| azd | memory | 2 | 1 (50%) | 0 (0%) | 1 (50%) | 0 (0%) | 5.2 | 0.0 |
+| azure-openai | grounded | 11 | 11 (100%) | 0 (0%) | 0 (0%) | 0 (0%) | 4.3 | 1.5 |
+| azure-openai | memory | 11 | 8 (73%) | 1 (9%) | 2 (18%) | 0 (0%) | 2.5 | 0.0 |
+| foundry | grounded | 17 | 17 (100%) | 0 (0%) | 0 (0%) | 0 (0%) | 3.5 | 1.1 |
+| foundry | memory | 17 | 7 (41%) | 0 (0%) | 9 (53%) | 1 (6%) | 4.0 | 0.0 |
+| learn-mcp | grounded | 3 | 3 (100%) | 0 (0%) | 0 (0%) | 0 (0%) | 3.4 | 1.0 |
+| learn-mcp | memory | 3 | 3 (100%) | 0 (0%) | 0 (0%) | 0 (0%) | 1.6 | 0.0 |
+
+judge tokens: {'prompt_tokens': 27470, 'completion_tokens': 5920}

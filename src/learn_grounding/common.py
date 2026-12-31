@@ -17,6 +17,9 @@ if not os.environ.get("OPENAI_API_KEY"):
 
 client = OpenAI()
 
+# Reasoning models reject an explicit temperature; null in the config leaves it out.
+TEMPERATURE = {} if SETTINGS["temperature"] is None else {"temperature": SETTINGS["temperature"]}
+
 
 def load_questions() -> list[dict]:
     return [json.loads(l) for l in (ROOT / SETTINGS["questions"]).open() if l.strip()]
