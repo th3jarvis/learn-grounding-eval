@@ -13,7 +13,7 @@ import time
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
-from learn_grounding.common import RESULTS, SETTINGS, add_usage, client, load_questions
+from learn_grounding.common import RESULTS, SETTINGS, TEMPERATURE, client, load_questions
 
 SYSTEM = (
     "You are an expert on Microsoft Azure answering a developer's question. "
@@ -26,63 +26,67 @@ GROUNDED_EXTRA = (
 )
 
 TOOLS = [
-    {"type": "function", "function": {
-        "name": "microsoft_docs_search",
-        "description": "Search official Microsoft Learn documentation. Returns up to "
-                       "10 short excerpts with titles and URLs.",
-        "parameters": {"type": "object", "properties": {
-            "query": {"type": "string"}}, "required": ["query"]}}},
-    {"type": "function", "function": {
-        "name": "microsoft_docs_fetch",
-        "description": "Fetch a full Microsoft Learn page as Markdown, by URL.",
-        "parameters": {"type": "object", "properties": {
-            "url": {"type": "string"}}, "required": ["url"]}}},
+    {"type": "function", "name": "microsoft_docs_search",
+     "description": "Search official Microsoft Learn documentation. Returns up to "
+                    "10 short excerpts with titles and URLs.",
+     "parameters": {"type": "object", "properties": {
+         "query": {"type": "string"}}, "required": ["query"]}},
+    {"type": "function", "name": "microsoft_docs_fetch",
+     "description": "Fetch a full Microsoft Learn page as Markdown, by URL.",
+     "parameters": {"type": "object", "properties": {
+         "url": {"type": "string"}}, "required": ["url"]}},
 ]
+
+
+def _respond(instructions: str, items: list, tools: bool):
+    # Responses API: reasoning models keep their reasoning across tool turns here.
+    return client.responses.create(
+        model=SETTINGS["answer_model"], instructions=instructions, input=items,
+        **TEMPERATURE, **({"tools": TOOLS} if tools else {}))
+
+
+def _add(usage: dict, u) -> None:
+    usage["prompt_tokens"] = usage.get("prompt_tokens", 0) + u.input_tokens
+    usage["completion_tokens"] = usage.get("completion_tokens", 0) + u.output_tokens
 
 
 def answer_from_memory(question: str) -> dict:
     usage: dict = {}
     t0 = time.perf_counter()
-    resp = client.chat.completions.create(
-        model=SETTINGS["answer_model"], temperature=SETTINGS["temperature"],
-        messages=[{"role": "system", "content": SYSTEM},
-                  {"role": "user", "content": question}])
-    add_usage(usage, resp.usage)
-    return {"answer": resp.choices[0].message.content, "tool_calls": [],
+    resp = _respond(SYSTEM, [{"role": "user", "content": question}], tools=False)
+    _add(usage, resp.usage)
+    return {"answer": resp.output_text, "tool_calls": [],
             "latency_ms": int((time.perf_counter() - t0) * 1000), "usage": usage}
 
 
 async def answer_grounded(question: str, session: ClientSession) -> dict:
     usage: dict = {}
     calls: list[dict] = []
-    messages = [{"role": "system", "content": SYSTEM + GROUNDED_EXTRA},
-                {"role": "user", "content": question}]
+    items: list = [{"role": "user", "content": question}]
     t0 = time.perf_counter()
     while True:
         allow_tools = len(calls) < SETTINGS["max_tool_calls"]
-        resp = client.chat.completions.create(
-            model=SETTINGS["answer_model"], temperature=SETTINGS["temperature"],
-            messages=messages, **({"tools": TOOLS} if allow_tools else {}))
-        add_usage(usage, resp.usage)
-        msg = resp.choices[0].message
-        if not msg.tool_calls:
+        resp = _respond(SYSTEM + GROUNDED_EXTRA, items, tools=allow_tools)
+        _add(usage, resp.usage)
+        fcs = [o for o in resp.output if o.type == "function_call"]
+        if not fcs:
             break
-        messages.append(msg.model_dump(exclude_none=True))
-        for tc in msg.tool_calls:
-            args = json.loads(tc.function.arguments)
-            result = await session.call_tool(tc.function.name, args)
+        items += [o.model_dump(exclude_none=True) for o in resp.output]
+        for fc in fcs:
+            args = json.loads(fc.arguments)
+            result = await session.call_tool(fc.name, args)
             text = "\n".join(c.text for c in result.content if hasattr(c, "text"))
-            if tc.function.name == "microsoft_docs_fetch":
+            if fc.name == "microsoft_docs_fetch":
                 text = text[:SETTINGS["fetch_max_chars"]]
-            calls.append({"tool": tc.function.name, "args": args})
-            messages.append({"role": "tool", "tool_call_id": tc.id, "content": text})
-    return {"answer": msg.content, "tool_calls": calls,
+            calls.append({"tool": fc.name, "args": args})
+            items.append({"type": "function_call_output", "call_id": fc.call_id, "output": text})
+    return {"answer": resp.output_text, "tool_calls": calls,
             "latency_ms": int((time.perf_counter() - t0) * 1000), "usage": usage}
 
 
 async def main() -> None:
     questions = load_questions()
-    RESULTS.mkdir(exist_ok=True)
+    RESULTS.mkdir(parents=True, exist_ok=True)
     out_path = RESULTS / "runs.jsonl"
     async with streamable_http_client(SETTINGS["mcp_url"]) as streams:
         async with ClientSession(streams[0], streams[1]) as session:

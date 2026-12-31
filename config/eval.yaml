@@ -1,7 +1,8 @@
 # Settings for the memory-versus-grounded comparison.
-answer_model: gpt-5.4-mini
-judge_model: gpt-5.4-mini
-temperature: 0
+answer_model: gpt-6-luna
+judge_model: gpt-6-luna
+# Reasoning models such as gpt-6-luna only accept their default temperature, so null leaves it out.
+temperature: null
 # Date given to both setups, so neither is penalised for not knowing "now".
 today: "2026-12-26"
 mcp_url: https://learn.microsoft.com/api/mcp
@@ -10,4 +11,5 @@ max_tool_calls: 6
 # Fetched pages are cut to this many characters before going to the model.
 fetch_max_chars: 15000
 questions: data/questions.jsonl
-results_dir: results
+# One folder per answer model; results/gpt-5.4-mini holds the first run.
+results_dir: results/gpt-6-luna

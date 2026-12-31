@@ -8,7 +8,7 @@ import json
 import statistics
 from collections import defaultdict
 
-from learn_grounding.common import RESULTS, SETTINGS, add_usage, client, load_questions
+from learn_grounding.common import RESULTS, SETTINGS, TEMPERATURE, add_usage, client, load_questions
 
 JUDGE_PROMPT = """You are grading an answer to a question about Microsoft Azure
 against ground truth taken from the current Microsoft Learn documentation.
@@ -33,7 +33,7 @@ LABELS = ["correct", "outdated", "wrong", "abstained"]
 
 def judge(q: dict, answer: str, usage: dict) -> dict:
     resp = client.chat.completions.create(
-        model=SETTINGS["judge_model"], temperature=0,
+        model=SETTINGS["judge_model"], **TEMPERATURE,
         response_format={"type": "json_object"},
         messages=[{"role": "user", "content": JUDGE_PROMPT.format(
             question=q["question"], truth=q["answer"], quote=q["quote"], answer=answer)}])
